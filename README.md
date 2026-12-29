@@ -1,5 +1,7 @@
 # Portfolio
 
+**Live: https://jawadaltaf665.github.io/portfolio/**
+
 Personal site of Jawad Altaf, full-stack software engineer. One page, built around a 3D model of the stack: as you scroll, a request travels from the interface through the API and domain layers to the database.
 
 ![The opening screen](public/og.jpg)
@@ -28,5 +30,6 @@ Dark and light themes are both lit separately in the 3D scene. Visitors who pref
 ```bash
 npm install
 npm start            # http://localhost:4200
-npm run build:pages  # static build for GitHub Pages, in dist/portfolio/browser
+npm run build:pages  # static build in dist/portfolio/browser
+npm run deploy       # build and publish to GitHub Pages
 ```
