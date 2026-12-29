@@ -1,0 +1,159 @@
+<a class="skip" href="#work">Skip to work</a>
+
+<app-stack />
+
+<header>
+  <a class="name" href="#top">{{ content.profile.name }}</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button
+    type="button"
+    class="theme"
+    (click)="toggleTheme($event)"
+    [attr.aria-label]="
+      theme.current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+    "
+  >
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.75" />
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+    </svg>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="top" appMotion="leave">
+    <h1>Jawad Altaf builds the whole stack.</h1>
+    <p>
+      Software engineer in Lahore, with nearly three years of full-stack work in .NET and Angular.
+      Scroll to follow one request from the screen to the database.
+    </p>
+    <div class="actions">
+      <a class="button" href="#work">See my work</a>
+      <a class="text-link" [href]="content.profile.cv" target="_blank">Read my CV</a>
+    </div>
+  </section>
+
+  <section class="walk" data-stack="walk" aria-label="Skills, layer by layer">
+    @for (layer of content.layers; track layer.name) {
+      <div class="step">
+        <div appMotion="pass">
+          <h2>{{ layer.name }}</h2>
+          <p>{{ layer.text }}</p>
+          <ul>
+            @for (tool of layer.tools; track tool) {
+              <li>{{ tool }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+
+    <article class="project">
+      <app-project-text [project]="content.ats" />
+      <app-pipeline />
+    </article>
+
+    <article class="project flip">
+      <app-project-text [project]="content.invomir" />
+      <div class="shot">
+        <img
+          appMotion="tilt"
+          src="images/invomir-dashboard.webp"
+          width="1264"
+          height="532"
+          loading="lazy"
+          alt="InvoMir dashboard preview with revenue totals, a chart and recent invoices"
+        />
+      </div>
+    </article>
+
+    <article class="project">
+      <app-project-text [project]="content.interviewmate" />
+      <div class="shot">
+        <img
+          appMotion="tilt"
+          src="images/interviewmate-report.webp"
+          width="1310"
+          height="728"
+          loading="lazy"
+          alt="InterviewMate progress report with interview scores over three months, using sample data"
+        />
+      </div>
+    </article>
+
+    <article class="project flip">
+      <app-project-text [project]="content.ielts" />
+      <app-module-map />
+    </article>
+  </section>
+
+  <section class="experience" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    @for (job of content.jobs; track job.company) {
+      <article class="row">
+        <div>
+          <h3>{{ job.company }}</h3>
+          <p class="muted">{{ job.role }}</p>
+          <p class="muted">{{ job.dates }}</p>
+        </div>
+        <ul>
+          @for (point of job.points; track point) {
+            <li>{{ point }}</li>
+          }
+        </ul>
+      </article>
+    }
+    <article class="row">
+      <h3>AI-assisted development</h3>
+      <p>
+        I use Claude Code, Cursor and Windsurf for coding, debugging, refactoring and code analysis.
+      </p>
+    </article>
+    <article class="row">
+      <h3>Education</h3>
+      <div>
+        <p>{{ content.education.degree }}, {{ content.education.school }}</p>
+        <p class="muted">{{ content.education.dates }}</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="contact" id="contact" data-stack="end" aria-labelledby="contact-title">
+    <h2 id="contact-title">Your request goes here.</h2>
+    <a class="email" [href]="'mailto:' + content.profile.email">{{ content.profile.email }}</a>
+    <ul>
+      <li>
+        <a class="text-link" [href]="content.profile.phoneHref">{{ content.profile.phone }}</a>
+      </li>
+      <li>
+        <a class="text-link" [href]="content.profile.whatsapp" target="_blank" rel="noopener"
+          >WhatsApp</a
+        >
+      </li>
+      <li>
+        <a class="text-link" [href]="content.profile.linkedin" target="_blank" rel="noopener"
+          >LinkedIn</a
+        >
+      </li>
+      <li>
+        <a class="text-link" [href]="content.profile.github" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </li>
+      <li><a class="text-link" [href]="content.profile.cv" target="_blank">CV (PDF)</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Lahore, Pakistan</p>
+  <p>Built with Angular, Three.js and GSAP</p>
+</footer>

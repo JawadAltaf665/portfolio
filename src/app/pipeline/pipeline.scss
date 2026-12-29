@@ -1,0 +1,96 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+polygon {
+  stroke-linejoin: round;
+  transition: fill 0.4s;
+}
+
+.platform {
+  .top {
+    fill: var(--glass);
+  }
+  .left {
+    fill: var(--glass-mid);
+  }
+  .right {
+    fill: var(--glass-deep);
+  }
+
+  &.active {
+    .top {
+      fill: var(--signal);
+    }
+    .left {
+      fill: var(--signal-mid);
+    }
+    .right {
+      fill: var(--signal-deep);
+    }
+  }
+}
+
+.card {
+  transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-front {
+  fill: #fbfdfc;
+}
+.card-left {
+  fill: #c4d3cd;
+}
+.card-top {
+  fill: #e3ece8;
+}
+.card-ink {
+  fill: #35564c;
+}
+
+.controls {
+  margin-top: 1.5rem;
+}
+
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(0.75rem, 3.4vw, 1.5rem);
+}
+
+button {
+  font-size: clamp(0.9375rem, 4vw, 1.0625rem);
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--ink);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--ink);
+    border-color: var(--signal);
+  }
+}
+
+p {
+  margin-top: 0.75rem;
+  min-height: 3.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

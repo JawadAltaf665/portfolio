@@ -1,0 +1,121 @@
+@use '@fontsource-variable/schibsted-grotesk/wght.css';
+
+:root {
+  --bg: #0b1110;
+  --panel: #131c1a;
+  --ink: #e8efec;
+  --mute: #94a59f;
+  --line: rgb(232 239 236 / 0.14);
+  --glass: #8fcdb9;
+  --glass-mid: #5b8d7d;
+  --glass-deep: #35564c;
+  --signal: #ffc83d;
+  --signal-mid: #d9a11c;
+  --signal-deep: #a87807;
+  --on-signal: #1c1503;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #edf1ee;
+  --panel: #f8faf8;
+  --ink: #13201c;
+  --mute: #52635c;
+  --line: rgb(19 32 28 / 0.16);
+  --glass: #a5d3c4;
+  --glass-mid: #78ae9c;
+  --glass-deep: #568c7a;
+  --signal: #ffbe1a;
+  --signal-mid: #e2a100;
+  --signal-deep: #bd8500;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+/* The theme switch wipes between two still images instead of cross-fading. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
